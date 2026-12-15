@@ -4,8 +4,7 @@ service mariadb status
 until mariadb -e "USE mysql;" ;
 do
 	echo "Waiting for MariaDB"
-	echo $DB_WP_USER
-	echo $DB_WP_PWD
+	sleep 1
 done
 echo "> CREATE DB/USER FOR WORDPRESS IF NEEDED"
 mariadb -e "CREATE DATABASE IF NOT EXISTS \`${DB_WP_NAME}\`;"
