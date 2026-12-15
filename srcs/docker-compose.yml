@@ -29,6 +29,7 @@ services:
     restart: always
     env_file:
       - ".env"
+      - "domain.env"
 
   wordpress:
     build: ./requirements/wordpress
@@ -43,6 +44,7 @@ services:
     restart: always
     env_file:
       - ".env"
+      - "domain.env"
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -55,7 +57,8 @@ services:
     environment:
       PMA_HOST: mariadb
       PMA_PORT: 3306
-      PMA_ABSOLUTE_URI: https://${DOMAIN_NAME}/phpmyadmin/
+    env_file:
+      - "domain.env"
 
   redis:
     build: ./requirements/redis

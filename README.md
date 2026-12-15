@@ -18,6 +18,13 @@ ansible-vault view srcs/.env
 ansible-vault edit srcs/.env
 ```
 ## Deploy Website Infra on EC2
+Each server in `ansible/inventory.ini` is served under its host name. For a host given by IP, set the domain with `domain_name`:
+```
+[webservers]
+cloud-1.jeada-si.fr ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/cloud-1-ssh-key.pem
+1.2.3.4 ansible_user=ubuntu domain_name=test.duckdns.org
+```
+Then run:
 ```
 ansible-playbook -i ansible/inventory.ini ansible/playbook.yml --ask-vault-pass
 ```

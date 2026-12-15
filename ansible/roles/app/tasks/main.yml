@@ -4,3 +4,12 @@
     dest: "{{ app_dir }}/"
     owner: ubuntu
     mode: '0755'
+
+- name: Write domain configuration
+  ansible.builtin.copy:
+    dest: "{{ app_dir }}/domain.env"
+    content: |
+      DOMAIN_NAME={{ domain_name | default(inventory_hostname) }}
+      PMA_ABSOLUTE_URI=https://{{ domain_name | default(inventory_hostname) }}/phpmyadmin/
+    owner: ubuntu
+    mode: '0644'
