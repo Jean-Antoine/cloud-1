@@ -1,0 +1,6 @@
+- name: Copy srcs directory
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../srcs/"
+    dest: "{{ app_dir }}/"
+    owner: ubuntu
+    mode: '0755'

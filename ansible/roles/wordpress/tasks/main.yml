@@ -1,0 +1,11 @@
+- name: Create WordPress data directory
+  ansible.builtin.file:
+    path: "{{ data_dir }}/wp"
+    state: directory
+    owner: ubuntu
+    mode: '0755'
+
+- name: Start wordpress container
+  ansible.builtin.command:
+    cmd: docker compose up -d --build wordpress
+    chdir: "{{ app_dir }}"

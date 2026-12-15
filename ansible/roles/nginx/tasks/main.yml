@@ -1,0 +1,4 @@
+- name: Start nginx container
+  ansible.builtin.command:
+    cmd: docker compose up -d --build nginx
+    chdir: "{{ app_dir }}"

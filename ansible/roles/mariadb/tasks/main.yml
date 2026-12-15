@@ -1,0 +1,11 @@
+- name: Create database data directory
+  ansible.builtin.file:
+    path: "{{ data_dir }}/db"
+    state: directory
+    owner: ubuntu
+    mode: '0755'
+
+- name: Start mariadb container
+  ansible.builtin.command:
+    cmd: docker compose up -d --build mariadb
+    chdir: "{{ app_dir }}"

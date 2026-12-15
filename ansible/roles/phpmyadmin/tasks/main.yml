@@ -1,0 +1,4 @@
+- name: Start phpmyadmin container
+  ansible.builtin.command:
+    cmd: docker compose up -d phpmyadmin
+    chdir: "{{ app_dir }}"
