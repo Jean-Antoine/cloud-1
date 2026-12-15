@@ -2,3 +2,5 @@
   ansible.builtin.command:
     cmd: docker compose up -d phpmyadmin
     chdir: "{{ app_dir }}"
+  register: compose_up
+  changed_when: compose_up.stderr is search('Container \S+\s+Started')

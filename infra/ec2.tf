@@ -49,3 +49,16 @@ resource "aws_instance" "main" {
     Name = "${var.project_name}-ec2"
   }
 }
+
+resource "aws_instance" "test" {
+  count                  = var.enable_test_instance ? 1 : 0
+  ami                    = var.ami_id
+  instance_type          = "t2.micro"
+  subnet_id              = aws_subnet.public[1].id
+  vpc_security_group_ids = [aws_security_group.ec2.id]
+  key_name               = var.key_name
+
+  tags = {
+    Name = "${var.project_name}-test"
+  }
+}

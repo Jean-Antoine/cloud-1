@@ -37,3 +37,9 @@ variable "key_name" {
   description = "Name of the AWS key pair for SSH access"
   type        = string
 }
+
+variable "enable_test_instance" {
+  description = "Create a second EC2 instance (cloud-1-test) to test the deployment on a fresh machine"
+  type        = bool
+  default     = true
+}
