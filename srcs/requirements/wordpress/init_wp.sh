@@ -41,10 +41,6 @@ if ! wp core is-installed --allow-root; then
 	wp plugin install redis-cache --allow-root
 	wp plugin activate redis-cache --allow-root
 	wp redis enable --allow-root
-	wp plugin install smtp-mailer --allow-root
-	wp plugin activate smtp-mailer --allow-root
-	wp plugin install contact-form-7 --allow-root
-	wp plugin activate contact-form-7 --allow-root
 fi
 
 chown -R www-data:www-data /var/www/wordpress/
