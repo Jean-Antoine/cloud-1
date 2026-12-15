@@ -1,0 +1,4 @@
+- name: Start redis container
+  ansible.builtin.command:
+    cmd: docker compose up -d --build redis
+    chdir: "{{ app_dir }}"
